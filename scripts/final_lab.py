@@ -142,7 +142,9 @@ def copies(fid, original_key, expected, lose=False, upload_response=None):
         else:
             raise RuntimeError("Original still exists")
         s3.head_object(Bucket=bucket, Key=backup_key)
-        emit(missing_original=original_key, http=404, backup_present=True)
+        missing = client.get(f"{prefix}/download/original")
+        require(missing.status_code == 404, "API must return 404 for the missing original")
+        emit(missing_original=original_key, http=404, api_http=missing.status_code, backup_present=True)
     restored = client.post(f"{prefix}/restore", headers={"X-Admin-Token": settings.admin_token})
     info = restored.raise_for_status().json()
     data = client.get(f"{prefix}/download/restored").raise_for_status().content

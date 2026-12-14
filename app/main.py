@@ -62,7 +62,8 @@ def public_transfer(row, receipt=None):
  
 def get_transfer_with_receipt(transfer_id):
     with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM transfers WHERE transfer_id=%s", (transfer_id,))
+        cur.execute("SELECT * FROM transfers WHERE transfer_id=%s AND run_id=%s",
+                    (transfer_id, settings.run_id))
         transfer = cur.fetchone()
         if not transfer:
             raise HTTPException(404, "Transfer not found")
@@ -189,8 +190,9 @@ def read_transfer(transfer_id: uuid.UUID):
 @app.get("/ledger/{transfer_id}")
 def read_ledger(transfer_id: uuid.UUID):
     with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM ledger_entries WHERE transfer_id=%s "
-                    "ORDER BY direction", (transfer_id,))
+        cur.execute("SELECT l.* FROM ledger_entries l JOIN transfers t USING(transfer_id) "
+                    "WHERE l.transfer_id=%s AND t.run_id=%s ORDER BY l.direction",
+                    (transfer_id, settings.run_id))
         rows = cur.fetchall()
         if not rows:
             raise HTTPException(404, "No ledger entries found")

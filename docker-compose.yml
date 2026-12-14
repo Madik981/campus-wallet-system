@@ -15,6 +15,12 @@ services:
     command: bin/yugabyted start --base_dir=/home/yugabyte/yb_data --background=false
     ports: ["127.0.0.1:5433:5433", "127.0.0.1:15433:15433"]
     volumes: ["yb1-data:/home/yugabyte/yb_data"]
+    healthcheck:
+      test: ["CMD", "postgres/bin/pg_isready", "-h", "yb1", "-p", "5433", "-U", "yugabyte"]
+      start_period: 90s
+      interval: 5s
+      timeout: 4s
+      retries: 12
     restart: unless-stopped
  
   yb2:
@@ -50,14 +56,19 @@ services:
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     environment: *app-env
     ports: ["127.0.0.1:8000:8000"]
-    depends_on: [yb1, minio]
+    depends_on:
+      yb1:
+        condition: service_healthy
+      minio:
+        condition: service_started
     healthcheck:
       test:
         - CMD
         - python
         - -c
         - import urllib.request; urllib.request.urlopen('http://localhost:8000/health')
-      interval: 30s
+      start_period: 60s
+      interval: 5s
       timeout: 5s
       retries: 3
     restart: unless-stopped
@@ -69,7 +80,9 @@ services:
       <<: *app-env
       WORKER_ID: worker-1
       WORKER_DELAY_SECONDS: ${WORKER_DELAY_SECONDS:-0}
-    depends_on: [yb1, minio]
+    depends_on:
+      api:
+        condition: service_healthy
     restart: unless-stopped
  
   backup-worker-2:
@@ -80,7 +93,9 @@ services:
       <<: *app-env
       WORKER_ID: worker-2
       WORKER_DELAY_SECONDS: ${WORKER_DELAY_SECONDS:-0}
-    depends_on: [yb1, minio]
+    depends_on:
+      api:
+        condition: service_healthy
     restart: unless-stopped
  
 volumes:

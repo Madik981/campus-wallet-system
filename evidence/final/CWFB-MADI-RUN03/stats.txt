@@ -1,0 +1,7 @@
+905350f138e0   kenzhebayev_madi_endterm-backup-worker-2-1   0.44%     47.89MiB / 14.56GiB   0.32%     12.8kB / 11.2kB   0B / 0B          1
+d5f33617c658   kenzhebayev_madi_endterm-backup-worker-1-1   0.46%     47.88MiB / 14.56GiB   0.32%     12.7kB / 11.1kB   0B / 0B          1
+ffe0c6813f88   kenzhebayev_madi_endterm-api-1               6.33%     62.66MiB / 14.56GiB   0.42%     10.7kB / 9.55kB   53.2kB / 0B      2
+6fa47564c7d4   kenzhebayev_madi_endterm-yb1-1               75.43%    584.7MiB / 14.56GiB   3.92%     1.69MB / 13.4MB   111kB / 5.06MB   262
+e55c8b6eb038   kenzhebayev_madi_endterm-yb3-1               10.55%    505MiB / 14.56GiB     3.39%     5.1MB / 1.12MB    467kB / 5.11MB   239
+85fcdb5f03d4   kenzhebayev_madi_endterm-minio-1             0.11%     69.32MiB / 14.56GiB   0.46%     5.2kB / 1.94kB    180kB / 0B       17
+1203004e32fe   kenzhebayev_madi_endterm-yb2-1               11.53%    511MiB / 14.56GiB     3.43%     9.19MB / 1.41MB   205kB / 5.07MB   248

@@ -1,0 +1,7 @@
+RUN_ID CWFB-MADI-RUN03 key rollback-f0760492b37f41fe94bf6ed992428ee8
+Injected exception: receipt inserted, commit not reached
+All balances unchanged: 16 accounts. Attempted transfer 8d41d319-b475-4209-a887-0b49462bc47e
+transfers 0
+ledger_entries 0
+files 0
+ROLLBACK PASSED

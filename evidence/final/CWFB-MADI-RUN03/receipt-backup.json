@@ -1,0 +1,19 @@
+{
+  "amount": "25.00",
+  "from_account": "8cf1bbc8-2aea-46f9-9cc0-b8544af06f29",
+  "ledger": [
+    {
+      "account_id": "4c785b31-bea6-4125-8a33-033f0ec0c2ec",
+      "amount": "25.00",
+      "direction": "CREDIT"
+    },
+    {
+      "account_id": "8cf1bbc8-2aea-46f9-9cc0-b8544af06f29",
+      "amount": "25.00",
+      "direction": "DEBIT"
+    }
+  ],
+  "run_id": "CWFB-MADI-RUN03",
+  "to_account": "4c785b31-bea6-4125-8a33-033f0ec0c2ec",
+  "transfer_id": "6203472e-8a70-41d2-b70b-b0b347c81da2"
+}

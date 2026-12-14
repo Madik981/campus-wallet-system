@@ -1,0 +1,10 @@
+servers [{'host': 'yb1', 'port': 5433}, {'host': 'yb2', 'port': 5433}, {'host': 'yb3', 'port': 5433}]
+accounts / sum / min 16 4511.01 0.00
+transfers / keys / ledger 251 251 502
+files Counter({('RECEIPT', 'BACKED_UP', 'VERIFIED'): 249, ('UPLOAD', 'RESTORED', 'VERIFIED'): 3, ('UPLOAD', 'BACKED_UP', 'VERIFIED'): 2, ('RECEIPT', 'RESTORED', 'VERIFIED'): 2})
+attempts Counter({1: 255, 2: 1})
+transfer states Counter({'RECEIPT_READY': 251})
+distinct client keys for 1.00 load with UUIDs 150
+implied starting balances ['0.00', '0.00', '0.00', '0.00', '1.01', '10.00', '100.00', '100.00', '100.00', '100.00', '1000.00', '1000.00', '1000.00', '1000.00', '50.00', '50.00']
+verified byte copies (type,original,restored) Counter({('receipt', True, False): 249, ('file', False, True): 3, ('file', True, False): 2, ('receipt', True, True): 2})
+All receipt payloads matched the payment and both entries. All file backup hashes matched.

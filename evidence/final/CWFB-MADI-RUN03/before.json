@@ -1,0 +1,128 @@
+{
+  "accounts": [
+    {
+      "account_id": "4c785b31-bea6-4125-8a33-033f0ec0c2ec",
+      "owner_name": "Bob-8796225144",
+      "balance": "219.00"
+    },
+    {
+      "account_id": "8cf1bbc8-2aea-46f9-9cc0-b8544af06f29",
+      "owner_name": "Madi-8796225144",
+      "balance": "881.00"
+    },
+    {
+      "account_id": "b95e6a8a-ed85-4e0c-af50-90854a331cd8",
+      "owner_name": "Poor-11c0d13df2",
+      "balance": "20.00"
+    },
+    {
+      "account_id": "d1b5af86-26eb-4fcb-a863-e96146aab279",
+      "owner_name": "Poor-803b3b189b",
+      "balance": "20.00"
+    },
+    {
+      "account_id": "5cf78070-ecf2-4284-a58f-bb7670954a66",
+      "owner_name": "R0-11c0d13df2",
+      "balance": "80.00"
+    },
+    {
+      "account_id": "5dbb32c7-1b12-49a6-96c9-ba258b2e25ad",
+      "owner_name": "R0-803b3b189b",
+      "balance": "80.00"
+    },
+    {
+      "account_id": "22e2fa17-a1f2-4751-96e7-016ec345606f",
+      "owner_name": "R1-11c0d13df2",
+      "balance": "0.00"
+    },
+    {
+      "account_id": "06056825-0808-41e9-ac6d-9d23e5bbca3c",
+      "owner_name": "R1-803b3b189b",
+      "balance": "0.00"
+    },
+    {
+      "account_id": "167ed65c-9b40-4217-9a38-576ba3ed0416",
+      "owner_name": "payee-c25c452a-ef04-4be1-aca1-83bc5ac8ab50",
+      "balance": "75.00"
+    },
+    {
+      "account_id": "c311d3bb-cbb3-40aa-bf3c-7c25662500f3",
+      "owner_name": "poor-85a9a47d-a2fd-46f3-afbe-085ca483d2a9",
+      "balance": "10.00"
+    },
+    {
+      "account_id": "9c6082d1-5bf8-4a94-baf8-6428492c9371",
+      "owner_name": "precision-71aa94a8-2314-4756-8882-ea5fd84cfd55",
+      "balance": "1.01"
+    },
+    {
+      "account_id": "f864eb29-c169-4387-8d5e-e3f6b9aea7d2",
+      "owner_name": "receiver-0230531a-88fd-4655-bce1-f5889b406de8",
+      "balance": "58.00"
+    },
+    {
+      "account_id": "322f8560-7a75-4f49-9ca8-99ed40c754b4",
+      "owner_name": "retry-8827bb78-90e8-44d9-a0ca-22b94c25e091",
+      "balance": "975.00"
+    },
+    {
+      "account_id": "5ab909f6-61a9-43e7-98fc-009afd513562",
+      "owner_name": "sender-ae85d173-8f30-4568-aef9-f14ee54d27b6",
+      "balance": "992.00"
+    }
+  ],
+  "transfer": {
+    "transfer_id": "6203472e-8a70-41d2-b70b-b0b347c81da2",
+    "run_id": "CWFB-MADI-RUN03",
+    "idempotency_key": "pay-CWFB-MADI-RUN03-8796225144",
+    "from_account": "8cf1bbc8-2aea-46f9-9cc0-b8544af06f29",
+    "to_account": "4c785b31-bea6-4125-8a33-033f0ec0c2ec",
+    "amount": "25.00",
+    "status": "RECEIPT_READY",
+    "receipt": {
+      "file_id": "e6c8f6b0-22da-445f-8122-e59f272f714d",
+      "run_id": "CWFB-MADI-RUN03",
+      "owner_name": "wallet-service",
+      "original_name": "receipt-6203472e-8a70-41d2-b70b-b0b347c81da2.json",
+      "file_kind": "RECEIPT",
+      "transfer_id": "6203472e-8a70-41d2-b70b-b0b347c81da2",
+      "sha256": "121db26863a90fa6f537b7c52a3871e6eedd0247f9a5c43b1de3ff010011e61f",
+      "size_bytes": 494,
+      "status": "RESTORED"
+    }
+  },
+  "file": {
+    "file": {
+      "file_id": "e6c8f6b0-22da-445f-8122-e59f272f714d",
+      "run_id": "CWFB-MADI-RUN03",
+      "owner_name": "wallet-service",
+      "original_name": "receipt-6203472e-8a70-41d2-b70b-b0b347c81da2.json",
+      "file_kind": "RECEIPT",
+      "transfer_id": "6203472e-8a70-41d2-b70b-b0b347c81da2",
+      "sha256": "121db26863a90fa6f537b7c52a3871e6eedd0247f9a5c43b1de3ff010011e61f",
+      "size_bytes": 494,
+      "status": "RESTORED"
+    },
+    "backup_job": {
+      "status": "VERIFIED",
+      "worker_id": "worker-1",
+      "attempts": 1,
+      "last_error": null
+    }
+  },
+  "ledger": [
+    {
+      "entry_id": "7c37b64c-4ed1-4a07-b981-6b98abf33ccf",
+      "account_id": "4c785b31-bea6-4125-8a33-033f0ec0c2ec",
+      "direction": "CREDIT",
+      "amount": "25.00"
+    },
+    {
+      "entry_id": "c4827eb1-b4ec-4fea-bbd5-338a9670fecd",
+      "account_id": "8cf1bbc8-2aea-46f9-9cc0-b8544af06f29",
+      "direction": "DEBIT",
+      "amount": "25.00"
+    }
+  ],
+  "backup_hash": "121DB26863A90FA6F537B7C52A3871E6EEDD0247F9A5C43B1DE3FF010011E61F"
+}

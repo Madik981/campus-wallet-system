@@ -1,0 +1,12 @@
+a5af00c 2026-12-14 22:23:47 +0500 Wait for SQL and API readiness, isolate run reads and check the missing object over HTTP
+e7943f0 2026-12-14 22:23:16 +0500 Require cent precision at account creation and return the stored YSQL balance
+fb32232 2026-12-14 22:23:00 +0500 Return 404 for missing MinIO keys and verify all three downloads after loss
+8aee911 2026-12-14 21:55:03 +0500 Update report figures and defense slides with console captures
+357a370 2026-12-14 21:55:03 +0500 Capture API, receipt and original recovery log in PowerShell windows
+067c4aa 2026-12-14 17:19:18 +0500 Add a ten-minute PowerShell defense walkthrough and document local handoff
+49f4732 2026-12-14 17:16:49 +0500 Present the final experiments in twelve slides with editable results and speaker notes
+9db8d67 2026-12-14 17:12:30 +0500 Document wallet invariants, outage timing and recovery in the final report
+c1b52ba 2026-12-14 17:06:59 +0500 Verify tagged redeployment, rollback and three levels of wallet traffic
+fd2f4fc 2026-12-14 17:05:42 +0500 Measure Raft failover and reconcile timeout keys with the ledger
+56c430c 2026-12-14 17:03:08 +0500 Preserve exact receipt bytes and document worker lease takeover
+eea2c9c 2026-12-14 16:59:37 +0500 Record three-node expansion, transfer races and checksum recovery

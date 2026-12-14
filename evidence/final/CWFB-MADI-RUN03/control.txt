@@ -1,0 +1,30 @@
+2026-12-14T22:27:20.7427047+05:00
+NAME                             IMAGE                               COMMAND                  SERVICE   CREATED       STATUS                     PORTS
+kenzhebayev_madi_endterm-yb2-1   yugabytedb/yugabyte:2026.1.3.2-b1   "/sbin/tini -- bin/y…"   yb2       5 hours ago   Exited (1) 6 seconds ago   
+{
+  "transfer_id": "ec68cd65-a63a-4e2b-a52c-13bac63fbba1",
+  "run_id": "CWFB-MADI-RUN03",
+  "idempotency_key": "control-CWFB-MADI-RUN03-7e61e9ce13814f87a760a149de34e4bf",
+  "from_account": "8cf1bbc8-2aea-46f9-9cc0-b8544af06f29",
+  "to_account": "4c785b31-bea6-4125-8a33-033f0ec0c2ec",
+  "amount": "1.00",
+  "status": "RECEIPT_PENDING",
+  "receipt": {
+    "file_id": "8e4749b8-16e9-4e48-8b84-83ad783853e7",
+    "run_id": "CWFB-MADI-RUN03",
+    "owner_name": "wallet-service",
+    "original_name": "receipt-ec68cd65-a63a-4e2b-a52c-13bac63fbba1.json",
+    "file_kind": "RECEIPT",
+    "transfer_id": "ec68cd65-a63a-4e2b-a52c-13bac63fbba1",
+    "sha256": null,
+    "size_bytes": null,
+    "status": "PENDING"
+  }
+}
+HTTP 201 after 13691 ms
+              now              |                     idempotency_key                      | amount 
+-------------------------------+----------------------------------------------------------+--------
+ 2026-12-14 17:27:35.750483+00 | control-CWFB-MADI-RUN03-7e61e9ce13814f87a760a149de34e4bf |   1.00
+(1 row)
+
+2026-12-14T22:27:35.3105174+05:00

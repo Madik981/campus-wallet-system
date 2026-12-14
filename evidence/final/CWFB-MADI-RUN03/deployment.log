@@ -1,0 +1,31 @@
+backup-worker-2-1  | 2026-12-14T17:31:54.938351100Z 2026-12-14 17:31:54,937 INFO starting worker=worker-2 run=CWFB-MADI-RUN03
+backup-worker-1-1  | 2026-12-14T17:31:54.993504180Z 2026-12-14 17:31:54,993 INFO starting worker=worker-1 run=CWFB-MADI-RUN03
+backup-worker-2-1  | 2026-12-14T17:31:59.747114111Z 2026-12-14 17:31:59,746 INFO receipt generated transfer=916b6954-2fc3-4a38-9660-ab93e8b5fae8 sha256=5cd2cd264079128014858961dd7aabb702dfde9c9c78bf4b67816cfff60ca9cc
+backup-worker-1-1  | 2026-12-14T17:31:59.779515731Z 2026-12-14 17:31:59,778 INFO receipt generated transfer=916b6954-2fc3-4a38-9660-ab93e8b5fae8 sha256=5cd2cd264079128014858961dd7aabb702dfde9c9c78bf4b67816cfff60ca9cc
+backup-worker-1-1  | 2026-12-14T17:32:02.514013863Z 2026-12-14 17:32:02,513 INFO backup verified file=4ac4ac99-2952-470d-b12d-08af86078e45 attempts=1
+backup-worker-2-1  | 2026-12-14T17:32:00.197934306Z 2026-12-14 17:32:00,197 INFO backup verified file=f9264456-ddc2-4d06-bd38-fb096afdd611 attempts=1
+api-1              | 2026-12-14T17:31:58.892736942Z INFO:     127.0.0.1:44206 - "GET /accounts HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:31:59.122598376Z INFO:     127.0.0.1:44216 - "GET /health HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:31:59.126136535Z INFO:     127.0.0.1:44206 - "POST /transfers HTTP/1.1" 201 Created
+api-1              | 2026-12-14T17:31:59.209752058Z INFO:     127.0.0.1:44206 - "GET /accounts HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:31:59.289043995Z INFO:     127.0.0.1:44206 - "POST /transfers HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:31:59.370320322Z INFO:     127.0.0.1:44206 - "GET /accounts HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:31:59.467524453Z INFO:     127.0.0.1:44206 - "GET /ledger/916b6954-2fc3-4a38-9660-ab93e8b5fae8 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.279821007Z INFO:     127.0.0.1:44218 - "GET /transfers/916b6954-2fc3-4a38-9660-ab93e8b5fae8 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.376716030Z INFO:     127.0.0.1:44218 - "GET /ledger/916b6954-2fc3-4a38-9660-ab93e8b5fae8 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.451040599Z INFO:     127.0.0.1:44218 - "GET /files/f9264456-ddc2-4d06-bd38-fb096afdd611 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.516272866Z INFO:     127.0.0.1:44218 - "GET /files/f9264456-ddc2-4d06-bd38-fb096afdd611/download/original HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.586475457Z INFO:     127.0.0.1:44218 - "GET /files/f9264456-ddc2-4d06-bd38-fb096afdd611/download/backup HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.683623477Z INFO:     127.0.0.1:44218 - "POST /files/f9264456-ddc2-4d06-bd38-fb096afdd611/restore HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.749012704Z INFO:     127.0.0.1:44218 - "GET /files/f9264456-ddc2-4d06-bd38-fb096afdd611/download/restored HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.823328145Z INFO:     127.0.0.1:44218 - "GET /transfers/916b6954-2fc3-4a38-9660-ab93e8b5fae8 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:00.899445173Z INFO:     127.0.0.1:44218 - "GET /files/f9264456-ddc2-4d06-bd38-fb096afdd611/download/original HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:01.744438849Z INFO:     127.0.0.1:44234 - "POST /files?owner_name=Madi HTTP/1.1" 201 Created
+api-1              | 2026-12-14T17:32:01.818946135Z INFO:     127.0.0.1:44234 - "GET /files/4ac4ac99-2952-470d-b12d-08af86078e45 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:02.895230483Z INFO:     127.0.0.1:44234 - "GET /files/4ac4ac99-2952-470d-b12d-08af86078e45 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:02.961421505Z INFO:     127.0.0.1:44234 - "GET /files/4ac4ac99-2952-470d-b12d-08af86078e45/download/original HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:03.033361082Z INFO:     127.0.0.1:44234 - "GET /files/4ac4ac99-2952-470d-b12d-08af86078e45/download/backup HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:03.125013550Z INFO:     127.0.0.1:44234 - "GET /files/4ac4ac99-2952-470d-b12d-08af86078e45/download/original HTTP/1.1" 404 Not Found
+api-1              | 2026-12-14T17:32:03.225363654Z INFO:     127.0.0.1:44234 - "POST /files/4ac4ac99-2952-470d-b12d-08af86078e45/restore HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:03.289695858Z INFO:     127.0.0.1:44234 - "GET /files/4ac4ac99-2952-470d-b12d-08af86078e45/download/restored HTTP/1.1" 200 OK
+api-1              | 2026-12-14T17:32:04.275446485Z INFO:     127.0.0.1:54198 - "GET /health HTTP/1.1" 200 OK

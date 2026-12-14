@@ -1,0 +1,5 @@
+DRIVER    VOLUME NAME
+local     kenzhebayev_madi_endterm_minio-data
+local     kenzhebayev_madi_endterm_yb1-data
+local     kenzhebayev_madi_endterm_yb2-data
+local     kenzhebayev_madi_endterm_yb3-data

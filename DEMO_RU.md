@@ -4,12 +4,13 @@
 
 ## До защиты
 
-Запусти Docker Desktop за несколько минут до показа. Открой [презентацию](report/slides/Kenzhebayev_Madi_Final_Slides.pptx) и [папку с доказательствами](evidence/final/CWFB-MADI-RUN02/). Снимки и логи уже сохранены. Новая демонстрация добавит в локальную БД тестовые счета и переводы, поэтому итоговые счётчики вырастут. Числа отчёта относятся к сохранённому прогону 14 декабря.
+Запусти Docker Desktop за несколько минут до показа. Открой [презентацию](report/slides/Kenzhebayev_Madi_Final_Slides.pptx) и [папку с доказательствами](evidence/final/CWFB-MADI-RUN03/). Снимки и логи уже сохранены. Новая демонстрация добавит в локальную БД тестовые счета и переводы, поэтому итоговые счётчики вырастут. Числа отчёта относятся к сохранённому прогону 14 декабря. До подключения проектора войди в [MinIO](http://127.0.0.1:9001) и открой бакет. Не показывай пароль, автозаполнение и настройки ключей. Для репетиции включи секундомер. Цель — 10 минут, включая ожидание старта БД.
 
 ```powershell
-$ev = Resolve-Path evidence/final/CWFB-MADI-RUN02
+$ev = Resolve-Path evidence/final/CWFB-MADI-RUN03
 git rev-parse 'final-release^{commit}'
-Set-Location .demo/release
+$source = Get-Content "$ev/commit.txt"
+git diff --exit-code $source final-release -- app scripts tests docker-compose.yml Dockerfile requirements.txt .env.example .dockerignore
 git rev-parse HEAD
 docker compose --profile cluster up -d
 docker compose ps
@@ -22,7 +23,7 @@ docker compose exec -T yb1 bin/yb-admin --master_addresses $masters list_all_tab
 docker compose exec -T api python -m scripts.final_lab audit
 ```
 
-Оба SHA начинаются с `2ec3ca9`. В ответе API должны быть `ok` и `CWFB-MADI-RUN02`, у всех трёх серверов статус `ALIVE`. Два адреса в `$masters` нужны для связи с кластером даже при остановленном yb2. Если API только запускается, подожди и повтори последние три команды. При проблемах смотри `docker compose logs --tail 30 api backup-worker-1 backup-worker-2`. Не выводи `.env`, `$cfg` и `$headers` на проектор.
+В клоне на теге два вывода rev-parse совпадают. SHA исходников измерений начинается с `a5af00c`. Покажи пустой diff с тегом, на котором добавлены материалы сдачи. Для ZIP без истории пропусти команды Git. В ответе API должны быть `ok` и `CWFB-MADI-RUN03`, у всех трёх серверов статус `ALIVE`. Два адреса в `$masters` нужны для связи с кластером даже при остановленном yb2. Если API только запускается, подожди и повтори последние три команды. При проблемах смотри `docker compose logs --tail 30 api backup-worker-1 backup-worker-2`. Не выводи `.env`, `$cfg` и `$headers` на проектор. В начале показа назови RUN_ID и SHA. На слайде 2 проследи путь от клиента через API к YSQL и от воркеров к MinIO.
 
 ## 0–2 мин · платёж и повтор
 
@@ -57,9 +58,15 @@ $race | Format-List posted,balances
 $r = docker compose exec -T api python -m scripts.final_lab receipt $tid | ConvertFrom-Json
 $r[-1].receipt | ConvertTo-Json -Depth 5
 $r[0].backup_job
-$r[-2].hashes
+$r[1] | Format-List original_key,backup_key
+$r[-2].hashes | Format-List
+```
+
+**Покажи оба объекта в MinIO.** Открой в бакете путь из original_key, затем путь из backup_key. На экране должны быть видны один RUN_ID и UUID платежа в именах файлов. Покажи размер и сравни SHA-256 оригинала, бэкапа и восстановленной копии в PowerShell. ETag для этой проверки не используй.
+
+```powershell
 $f = docker compose exec -T api python -m scripts.final_lab file | ConvertFrom-Json
-$f[2] | Format-List http,backup_present
+$f[2] | Format-List http,api_http,backup_present
 $f[-1] | Format-List status,identical_bytes
 $f[-1].hashes
 ```
@@ -102,7 +109,7 @@ Start-Sleep 12
 (Invoke-RestMethod $url).backup_job
 ```
 
-Ожидай другого владельца, attempts 2 и VERIFIED. При RUNNING повтори последнюю строку через несколько секунд. Сверь с `lease-history.txt`. В контрольном прогоне второй воркер получил задание через 0,892 с после истечения аренды. Условие завершения сверяет статус, владельца и номер попытки.
+Ожидай другого владельца, attempts 2 и VERIFIED. При RUNNING повтори последнюю строку через несколько секунд. Сверь с `lease-history.txt`. В контрольном прогоне второй воркер получил задание через 0,023 с после истечения аренды. Условие завершения сверяет статус, владельца и номер попытки.
 
 **Обязательно верни обычную задержку и оба воркера**, даже если пропустил момент остановки.
 
@@ -114,7 +121,7 @@ docker compose exec -T api python -m scripts.final_lab audit
 
 ## 6–8 мин · потеря узла и восстановление
 
-Сравни одинаковый Tablet-UUID и поле Leader-IP до и после остановки. Для показа используй таблицу, у которой сейчас лидер yb2. В сохранённом опыте это была transfers. Если лидер другой, объясни, почему остановка его реплики может не поменять лидера.
+Сравни Tablet-UUID и Leader-IP одной таблицы. Для живого показа останови yb2. Если он сейчас ведомый, смены лидера может не быть. Проверь также `ledger_entries`. В сохранённом опыте при остановке yb3 лидер transfers перешёл на yb1, а лидер ledger_entries остался на yb2. Покажи снимки 04 и 05.
 
 ```powershell
 $table = 'transfers'
@@ -126,12 +133,13 @@ docker compose exec -T api python -m scripts.final_lab probe $w.first.from_accou
 docker compose start yb2
 Start-Sleep 20
 docker compose exec -T yb1 bin/yb-admin --master_addresses $masters list_all_tablet_servers
+docker compose exec -T yb1 bin/yb-admin --master_addresses $masters list_tablets ysql.yugabyte $table 0 include_followers
 Invoke-RestMethod "$api/health"
 docker compose exec -T api python -m scripts.final_lab audit
 Get-Content "$ev/probe-summary.txt"
 ```
 
-Даже при ошибке запроса **верни yb2**. Дождись трёх ALIVE, пустого `invalid_ledger` и нулевых `unfinished`, `no_receipt`. У каждого tablet свой лидер. При RF3 двух голосов хватает для записи. В отдельной контрольной попытке с таймаутом 30 с запрос прошёл за 11,555 с при выключенном yb2. Короткий запрос может дать ReadTimeout. Не повторяй платёж с новым ключом вслепую.
+Даже при ошибке запроса **верни yb2**. Дождись трёх ALIVE, пустого `invalid_ledger` и нулевых `unfinished`, `no_receipt`. У каждого tablet свой лидер. При RF3 двух голосов хватает для записи. В отдельной контрольной попытке с таймаутом 30 с запрос прошёл за 13,691 с при выключенном yb2. Короткий запрос может дать ReadTimeout. Не повторяй платёж с новым ключом вслепую.
 
 Опыт с двумя узлами уже записан. Покажи `Get-Content "$ev/two-probe.jsonl"` и `Get-Content "$ev/two-committed.txt"`. Оба запроса превысили таймаут. После восстановления оба ключа нашлись. Из этого нельзя заключить, что запись прошла без большинства.
 
@@ -141,7 +149,8 @@ Get-Content "$ev/probe-summary.txt"
 
 ```powershell
 $backup = "$api/files/$fid/download/backup"
-$old = (Invoke-WebRequest $backup).Content
+$old = Join-Path $env:TEMP "$fid-before.json"
+Invoke-WebRequest $backup -OutFile $old
 $before = (Invoke-RestMethod "$api/transfers/$tid").receipt.sha256
 docker compose --profile cluster down
 docker compose --profile cluster up -d
@@ -149,22 +158,24 @@ docker compose ps
 Invoke-RestMethod "$api/health"
 ```
 
-Дождись `ok`. После холодного старта воркеры иногда перезапускаются, пока поднимается БД.
+Дождись `ok`. Compose ждёт готовности YSQL на yb1, а воркеры ждут здорового API. Пока кластер запускается, покажи результаты нагрузки, объясни ограничение одного физического хоста и распределение работы из WORKLOG.md.
 
 ```powershell
 $after = Invoke-RestMethod "$api/transfers/$tid"
 $after.transfer_id -eq $tid
 $after.receipt.sha256 -eq $before
-$new = (Invoke-WebRequest $backup).Content
-[System.Linq.Enumerable]::SequenceEqual([byte[]]$old,[byte[]]$new)
+$new = Join-Path $env:TEMP "$fid-after.json"
+Invoke-WebRequest $backup -OutFile $new
+(Get-FileHash $old).Hash -eq (Get-FileHash $new).Hash
 docker compose exec -T api python -m scripts.final_lab audit
 Get-Content "$ev/load.csv"
 ```
 
-Для проверки резервной копии нужен ответ в байтах. Если PowerShell вернул строку, вместо SequenceEqual выполни `$old -ceq $new`. Ожидай три True и отсутствие ошибок сверки. После демонстрации открой слайды. Лучший результат в серии дал уровень с пятью клиентами — 12,67 запроса/с. Время HTTP не включает ожидание бэкапа.
+Ожидай три True и отсутствие ошибок сверки. Время HTTP в load.csv не включает ожидание бэкапа. После демонстрации открой слайды.
 
 ## Перед viva и после защиты
 
 - Повтори [вопросы и маленькие изменения](FINAL_GUIDE_RU.md#вопросы-viva-и-маленькие-изменения). Для изменения кода используй рабочую копию в корне. Сохрани тег и измеренный релиз неизменными.
+- Для тренировки найди AccountIn в app/main.py и test_initial_balance_precision в tests/test_integration.py. Объясни, почему 1.005 даёт 422, а 1.01 сохраняется точно. В отдельной копии добавь случай 0.01, проверь ответ создания и чтения. Пересобери API и запусти `docker compose exec -T api pytest -q tests/test_integration.py::test_initial_balance_precision`. Запиши в WORKLOG только реально сделанную правку и её результат.
 - Покажи [журнал вклада](WORKLOG.md). Расскажи, какую часть дал Endterm, как применялся ИИ и что ты можешь объяснить и изменить самостоятельно.
 - После защиты останови стек командой `docker compose --profile cluster stop`. Четыре тома сохранятся.

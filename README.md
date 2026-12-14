@@ -4,7 +4,19 @@
 
 [Live demo in Russian](DEMO_RU.md) · [Full lab guide](FINAL_GUIDE_RU.md) · [Report](report/Kenzhebayev_Madi_Final_Report.docx) · [Slides](report/slides/Kenzhebayev_Madi_Final_Slides.pptx) · [Work log](WORKLOG.md)
 
-The local tag `final-release` points to the tested code at `2ec3ca9`. The local `main` branch adds the [run manifest](evidence/run_manifest.txt), [measurements](evidence/final/CWFB-MADI-RUN02/) and submission files. The final run recorded 251 transfers, 502 ledger entries and 251 verified receipt backups. Rehearsals add test accounts and payments.
+The local tag `final-release` includes the [run manifest](evidence/run_manifest.txt), [measurements](evidence/final/CWFB-MADI-RUN03/), report and slides. The measured source commit is `a5af00c`. The packaging commit adds the test records and documents. RUN03 recorded 251 transfers, 502 entries and 251 verified receipt backups. Further rehearsals create test data.
+
+To use the offline Git bundle, run `git clone Campus_Wallet_Final.bundle campus-wallet-backup`, enter the clone and run `git switch --detach final-release`. The ZIP contains the same tracked files without Git history or credentials. The GitHub URL in the manifest identifies the original repository. All final work remains local.
+
+Verify the measured revision in PowerShell. The diff should produce no output.
+
+```powershell
+$source = Get-Content evidence/final/CWFB-MADI-RUN03/commit.txt
+git rev-parse 'final-release^{commit}'
+git diff --exit-code $source final-release -- app scripts tests Dockerfile docker-compose.yml requirements.txt .env.example .dockerignore
+```
+
+On a new checkout, set up the private .env before starting services. For new volumes, follow the first-start steps below. The prepared machine already has the bucket and four volumes. For another experiment choose a fresh RUN_ID. The initial expansion is documented in [RUN02](evidence/final/CWFB-MADI-RUN02/) under endterm-baseline.txt, second-node.txt and third-node.txt. RUN03 reused these volumes and measured the cluster again.
 
 On the prepared laptop, run `docker compose --profile cluster up -d` from the project root. Wait for the API to become healthy and all three database nodes to report ALIVE. Use `docker compose --profile cluster stop` after the demo to retain all four volumes. Credentials are local to this machine.
  
@@ -122,10 +134,15 @@ Set the multi-host connection string in `.env`:
 DATABASE_URL=postgresql://yugabyte:yugabyte@yb1:5433,yb2:5433,yb3:5433/yugabyte?target_session_attrs=any
 ```
  
-Then start the remaining database nodes and second worker:
+For a new cluster prepare each data directory once. Bring up yb2 first. Wait for two servers in the SQL query before adding yb3. Wait for three servers before rebuilding the application. Reuse existing volumes on later starts.
  
 ```bash
-docker compose --profile cluster up -d yb2 yb3
+docker compose --profile cluster run --rm --no-deps --user 0 --entrypoint /bin/sh yb2 -c 'chown yugabyte:users /home/yugabyte/yb_data'
+docker compose --profile cluster up -d yb2
+docker compose exec -T yb1 bin/ysqlsh -h yb1 -U yugabyte -c "SELECT host,port FROM yb_servers();"
+docker compose --profile cluster run --rm --no-deps --user 0 --entrypoint /bin/sh yb3 -c 'chown yugabyte:users /home/yugabyte/yb_data'
+docker compose --profile cluster up -d yb3
+docker compose exec -T yb1 bin/ysqlsh -h yb1 -U yugabyte -c "SELECT host,port FROM yb_servers();"
 docker compose --profile cluster up -d --build api backup-worker-1 backup-worker-2
 ```
  
@@ -207,7 +224,7 @@ Persistent Docker volumes are not backups. The three database containers on one 
 - Record software versions and disclose AI assistance.
 - You must understand and be able to modify every part of the submitted code.
  
-The source is syntax-checked reference code. Each student must run their own integration, recovery, failure, and deployment tests and submit actual results.
+The local suite passed seven integration tests. An initial balance of 1.005 returns 422. Creating an account with 1.01 returns the stored value. Missing objects return 404, and unavailable storage returns 503 on download. Transfer and ledger reads are scoped to RUN_ID. Compose checks YSQL on yb1 before starting FastAPI and waits for API health before starting both workers.
 
 ## Final release on Windows
 
@@ -215,4 +232,4 @@ See [the PowerShell walkthrough](FINAL_GUIDE_RU.md). Use the same Compose projec
 
 POST /transfers returns 201 on creation, 200 with the existing payment and receipt IDs on an identical retry, and 409 for a changed payment using an existing key. A job completion must match the current worker and attempt. Claims are restricted to RUN_ID.
 
-Run `docker compose exec -T api python -m scripts.final_lab audit` for a read-only check. The wallet, race, retry-race and probe modes create test payments. The receipt mode verifies the original, backup and restore. The file mode simulates loss only on its own new upload. See WORKLOG.md for attribution and evidence/final/CWFB-MADI-RUN02 on main for the measured run.
+Run `docker compose exec -T api python -m scripts.final_lab audit` for a read-only check. The wallet, race, retry-race and probe modes create test payments. The receipt mode verifies the original, backup and restore. The file mode simulates loss only on its own new upload. See WORKLOG.md for attribution and evidence/final/CWFB-MADI-RUN03 for the measured run.

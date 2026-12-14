@@ -8,3 +8,4 @@ The Endterm baseline is recorded under endterm-pre-defense. The original impleme
 - Corrected the HTTP replay contract and rejected changed payloads. Added assertions for balances and receipt identity. Scoped claims to a run and checked the attempt when completing or failing a lease.
 - Added a local verification client for real HTTP, SQL and S3 checks and a PowerShell reproduction guide.
 - 16:58–16:59. The three-node cluster reported RF3. A 25.00 transfer returned the original UUID on retry. Both same-key and distinct-key races posted once. Verified the original, backup and restored bytes for a receipt and a fresh ordinary upload.
+- 16:59. Stopped worker-1 mid-job. Worker-2 reclaimed attempt 2 about 0.89 seconds after expiry and verified the bytes. Captured raw responses and master UI pages with the local Chrome screenshot CLI. Added a Git attribute to preserve downloaded JSON bytes on Windows.

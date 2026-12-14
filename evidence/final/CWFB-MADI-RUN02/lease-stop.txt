@@ -1,0 +1,3 @@
+2026-12-14T16:59:18.9172273+05:00
+NAME                                         IMAGE                                      COMMAND                  SERVICE           CREATED          STATUS                                PORTS
+kenzhebayev_madi_endterm-backup-worker-1-1   kenzhebayev_madi_endterm-backup-worker-1   "python -m app.worker"   backup-worker-1   11 seconds ago   Exited (137) Less than a second ago   

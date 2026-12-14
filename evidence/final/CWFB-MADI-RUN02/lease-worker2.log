@@ -1,0 +1,3 @@
+backup-worker-2-1  | 2026-12-14T11:59:10.406035986Z 2026-12-14 11:59:10,405 INFO starting worker=worker-2 run=CWFB-MADI-RUN02
+backup-worker-2-1  | 2026-12-14T11:59:26.544463670Z 2026-12-14 11:59:26,544 INFO backup verified file=4ab00c12-d267-4b1d-a15d-0b645580bfae attempts=1
+backup-worker-2-1  | 2026-12-14T11:59:43.804105160Z 2026-12-14 11:59:43,803 INFO backup verified file=ba87a48f-4d47-47d5-879d-6768ead52f55 attempts=2

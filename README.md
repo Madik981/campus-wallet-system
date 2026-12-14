@@ -1,4 +1,12 @@
 # Campus Wallet, Receipt Backup and Recovery
+
+## Final run on 14 December 2026
+
+[Live demo in Russian](DEMO_RU.md) · [Full lab guide](FINAL_GUIDE_RU.md) · [Report](report/Kenzhebayev_Madi_Final_Report.docx) · [Slides](report/slides/Kenzhebayev_Madi_Final_Slides.pptx) · [Work log](WORKLOG.md)
+
+The local tag `final-release` points to the tested code at `2ec3ca9`. The local `main` branch adds the [run manifest](evidence/run_manifest.txt), [measurements](evidence/final/CWFB-MADI-RUN02/) and submission files. The final run recorded 251 transfers, 502 ledger entries and 251 verified receipt backups. Rehearsals add test accounts and payments.
+
+On the prepared laptop, run `docker compose --profile cluster up -d` from the project root. Wait for the API to become healthy and all three database nodes to report ALIVE. Use `docker compose --profile cluster stop` after the demo to retain all four volumes. Credentials are local to this machine.
  
 CSS4004 Distributed and Cloud Computing reference project.
  

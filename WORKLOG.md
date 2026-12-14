@@ -7,3 +7,4 @@ The Endterm baseline is recorded under endterm-pre-defense. The original impleme
 - 16:55. Reopened the two Endterm volumes. The old catalogue contained four verified jobs. Added yb2 and yb3 in sequence. See endterm-baseline.txt, second-node.txt and third-node.txt.
 - Corrected the HTTP replay contract and rejected changed payloads. Added assertions for balances and receipt identity. Scoped claims to a run and checked the attempt when completing or failing a lease.
 - Added a local verification client for real HTTP, SQL and S3 checks and a PowerShell reproduction guide.
+- 16:58–16:59. The three-node cluster reported RF3. A 25.00 transfer returned the original UUID on retry. Both same-key and distinct-key races posted once. Verified the original, backup and restored bytes for a receipt and a fresh ordinary upload.

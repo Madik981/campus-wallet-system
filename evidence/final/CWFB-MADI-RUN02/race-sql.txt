@@ -1,0 +1,5 @@
+             transfer_id              |          idempotency_key          | amount 
+--------------------------------------+-----------------------------------+--------
+ dd5291af-66ce-4bd1-a57c-bd606ccd1053 | race-1-CWFB-MADI-RUN02-6cdcc0ed8b |  80.00
+(1 row)
+

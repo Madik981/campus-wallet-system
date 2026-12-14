@@ -1,0 +1,14 @@
+[
+  {
+    "entry_id": "aad4b290-4a05-41d9-92fb-3eccf4a4efcd",
+    "account_id": "c81d2c5e-edbc-4911-a581-0c285d070b10",
+    "direction": "CREDIT",
+    "amount": "25.00"
+  },
+  {
+    "entry_id": "d2183d85-c3a1-4062-a1c8-5d27cfdd1733",
+    "account_id": "a0776992-4fb9-4d54-88bf-119bf56accbb",
+    "direction": "DEBIT",
+    "amount": "25.00"
+  }
+]

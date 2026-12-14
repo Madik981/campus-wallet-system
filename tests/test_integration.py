@@ -91,8 +91,15 @@ def test_upload_backup_loss_and_restore():
     listing = s3.list_objects_v2(Bucket=BUCKET, Prefix=f"originals/{RUN_ID}/{file_id}/")
     original_key = listing["Contents"][0]["Key"]
     s3.delete_object(Bucket=BUCKET, Key=original_key)
+    missing = client.get(f"/files/{file_id}/download/original")
+    assert missing.status_code == 404, missing.text
+    assert missing.json()["detail"] == "original object not found"
+    backup = client.get(f"/files/{file_id}/download/backup")
+    assert backup.status_code == 200 and backup.content == content
     restored = client.post(f"/files/{file_id}/restore", headers=HEADERS)
     assert restored.status_code == 200, restored.text
     downloaded = client.get(f"/files/{file_id}/download/restored")
+    assert downloaded.status_code == 200
+    assert client.get(f"/files/{file_id}/download/original").status_code == 404
     assert downloaded.content == content
     assert hashlib.sha256(downloaded.content).hexdigest() == response.json()["sha256"]

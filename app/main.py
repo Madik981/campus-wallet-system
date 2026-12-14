@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from decimal import Decimal
  
 import psycopg
+from botocore.exceptions import ClientError, ConnectionError as StorageConnectionError, HTTPClientError
 from fastapi import FastAPI, File, Header, HTTPException, Response, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
@@ -251,7 +252,15 @@ def download_file(file_id: uuid.UUID, copy_kind: str):
     key = row[f"{copy_kind}_key"]
     if not key:
         raise HTTPException(404, f"No {copy_kind} copy is available")
-    response = s3.get_object(Bucket=settings.s3_bucket, Key=key)
+    try:
+        response = s3.get_object(Bucket=settings.s3_bucket, Key=key)
+    except ClientError as exc:
+        code = exc.response.get("Error", {}).get("Code")
+        if code in {"NoSuchKey", "NotFound", "404"}:
+            raise HTTPException(404, f"{copy_kind} object not found") from exc
+        raise HTTPException(503, "Object storage unavailable") from exc
+    except (StorageConnectionError, HTTPClientError) as exc:
+        raise HTTPException(503, "Object storage unavailable") from exc
     return StreamingResponse(response["Body"].iter_chunks(), media_type="application/octet-stream",
         headers={"Content-Disposition": f'attachment; filename="{row["original_name"]}"'})
  

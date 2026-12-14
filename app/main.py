@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from decimal import Decimal
  
 import psycopg
-from fastapi import FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import FastAPI, File, Header, HTTPException, Response, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
  
@@ -102,8 +102,22 @@ def list_accounts():
         return [{"account_id": str(r["account_id"]), "owner_name": r["owner_name"],
                  "balance": money(r["balance"])} for r in cur.fetchall()]
  
+def replay_transfer(cur, body, key, response):
+    cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
+                (settings.run_id, key))
+    existing = cur.fetchone()
+    if not existing:
+        return None
+    if (existing["from_account"], existing["to_account"], existing["amount"]) != (
+            body.from_account, body.to_account, body.amount):
+        raise HTTPException(409, "Idempotency-Key already used for a different transfer")
+    cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
+    response.status_code = 200
+    return public_transfer(existing, cur.fetchone())
+
+
 @app.post("/transfers", status_code=201)
-def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-Key"),
+def transfer(body: TransferIn, response: Response, idempotency_key: str = Header(alias="Idempotency-Key"),
              x_admin_token: str | None = Header(default=None)):
     require_admin(x_admin_token)
     if body.from_account == body.to_account:
@@ -112,12 +126,9 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
         raise HTTPException(422, "Idempotency-Key must contain 3–100 characters")
  
     with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
-                    (settings.run_id, idempotency_key))
-        existing = cur.fetchone()
+        existing = replay_transfer(cur, body, idempotency_key, response)
         if existing:
-            cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
-            return public_transfer(existing, cur.fetchone())
+            return existing
  
         cur.execute("SELECT * FROM accounts WHERE account_id IN (%s,%s) AND run_id=%s "
                     "ORDER BY account_id FOR UPDATE",
@@ -128,6 +139,10 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
         accounts = {r["account_id"]: r for r in rows}
         sender = accounts[body.from_account]
         if sender["balance"] < body.amount:
+            # A concurrent retry may have waited for the first debit to commit.
+            existing = replay_transfer(cur, body, idempotency_key, response)
+            if existing:
+                return existing
             raise HTTPException(409, "Insufficient balance")
  
         transfer_id, file_id = uuid.uuid4(), uuid.uuid4()
@@ -158,11 +173,10 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
             conn.commit()
         except psycopg.errors.UniqueViolation:
             conn.rollback()
-            cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
-                        (settings.run_id, idempotency_key))
-            existing = cur.fetchone()
-            cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
-            return public_transfer(existing, cur.fetchone())
+            existing = replay_transfer(cur, body, idempotency_key, response)
+            if not existing:
+                raise
+            return existing
         return get_transfer_with_receipt(transfer_id)
  
 @app.get("/transfers/{transfer_id}")

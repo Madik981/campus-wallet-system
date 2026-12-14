@@ -46,13 +46,19 @@ def test_health():
     assert response.status_code == 200
     assert response.json()["run_id"] == RUN_ID
  
-def test_wallet_transfer_and_idempotency(wallet):
-    sender, receiver = wallet
+def test_wallet_transfer_and_idempotency():
+    sender, receiver = account("retry", 1000), account("payee", 50)
     key = f"test-{uuid.uuid4()}"
     first = transfer(sender, receiver, 25, key)
     second = transfer(sender, receiver, 25, key)
     assert first.status_code == 201 and second.status_code == 200
     assert first.json()["transfer_id"] == second.json()["transfer_id"]
+    assert first.json()["receipt"]["file_id"] == second.json()["receipt"]["file_id"]
+    changed = transfer(sender, receiver, 24, key)
+    assert changed.status_code == 409
+    rows = client.get("/accounts").json()
+    balances = {row["account_id"]: row["balance"] for row in rows}
+    assert (balances[sender], balances[receiver]) == ("975.00", "75.00")
  
 def test_two_ledger_entries(wallet):
     sender, receiver = wallet

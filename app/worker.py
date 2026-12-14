@@ -53,29 +53,30 @@ def claim_job():
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "WITH candidate AS ("
-            " SELECT job_id FROM backup_jobs WHERE status='PENDING' "
-            " OR (status='RUNNING' AND lease_until < now()) ORDER BY created_at LIMIT 1"
+            " SELECT j.job_id FROM backup_jobs j JOIN files f ON f.file_id=j.file_id "
+            " WHERE f.run_id=%s AND (j.status='PENDING' "
+            " OR (j.status='RUNNING' AND j.lease_until < now())) ORDER BY j.created_at LIMIT 1"
             ") UPDATE backup_jobs j SET status='RUNNING',worker_id=%s,"
             " lease_until=now()+(%s || ' seconds')::interval,attempts=j.attempts+1,updated_at=now() "
             " FROM candidate c WHERE j.job_id=c.job_id "
             " AND (j.status='PENDING' OR (j.status='RUNNING' AND j.lease_until<now())) "
             " RETURNING j.job_id,j.file_id,j.attempts",
-            (settings.worker_id, settings.lease_seconds),
+            (settings.run_id, settings.worker_id, settings.lease_seconds),
         )
         row = cur.fetchone()
         conn.commit()
         return row
  
-def fail_job(job_id, message):
+def fail_job(job, message):
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "UPDATE backup_jobs SET status=CASE WHEN attempts<3 THEN 'PENDING' ELSE 'FAILED' END,"
             " last_error=%s,worker_id=NULL,lease_until=NULL,updated_at=now() "
-            " WHERE job_id=%s AND worker_id=%s AND status='RUNNING'",
-            (message[:1000], job_id, settings.worker_id),
+            " WHERE job_id=%s AND worker_id=%s AND attempts=%s AND status='RUNNING'",
+            (message[:1000], job["job_id"], settings.worker_id, job["attempts"]),
         )
         conn.commit()
-    log.error("job failed job=%s error=%s", job_id, message)
+    log.error("job attempt failed job=%s error=%s", job["job_id"], message)
  
 def process_job(job):
     try:
@@ -98,8 +99,8 @@ def process_job(job):
             cur.execute(
                 "UPDATE backup_jobs SET status='VERIFIED',last_error=NULL,"
                 "lease_until=NULL,updated_at=now() "
-                " WHERE job_id=%s AND worker_id=%s AND status='RUNNING'",
-                (job["job_id"], settings.worker_id),
+                " WHERE job_id=%s AND worker_id=%s AND attempts=%s AND status='RUNNING'",
+                (job["job_id"], settings.worker_id, job["attempts"]),
             )
             if cur.rowcount != 1:
                 conn.rollback()
@@ -111,7 +112,7 @@ def process_job(job):
             conn.commit()
         log.info("backup verified file=%s attempts=%s", row["file_id"], job["attempts"])
     except Exception as exc:
-        fail_job(job["job_id"], f"{type(exc).__name__}: {exc}")
+        fail_job(job, f"{type(exc).__name__}: {exc}")
  
 def run():
     init_db()

@@ -1,0 +1,123 @@
+{
+  "accounts": [
+    {
+      "account_id": "c81d2c5e-edbc-4911-a581-0c285d070b10",
+      "owner_name": "Bob-39daef7753",
+      "balance": "219.00"
+    },
+    {
+      "account_id": "a0776992-4fb9-4d54-88bf-119bf56accbb",
+      "owner_name": "Madi-39daef7753",
+      "balance": "881.00"
+    },
+    {
+      "account_id": "4922c9aa-2359-46dd-b769-85d47d15e3ff",
+      "owner_name": "Poor-20dc9e7a2c",
+      "balance": "20.00"
+    },
+    {
+      "account_id": "fc965486-899b-4ed8-ac13-5dc310bdfa29",
+      "owner_name": "Poor-6cdcc0ed8b",
+      "balance": "20.00"
+    },
+    {
+      "account_id": "1cb47e7c-fef4-4a38-9265-b2e790d4d7f1",
+      "owner_name": "R0-20dc9e7a2c",
+      "balance": "80.00"
+    },
+    {
+      "account_id": "48f54c61-7305-4ee6-bf9a-d49b57d0c78f",
+      "owner_name": "R0-6cdcc0ed8b",
+      "balance": "0.00"
+    },
+    {
+      "account_id": "3494dbb1-ff3b-49d0-a0b5-4a5c07f75ee9",
+      "owner_name": "R1-20dc9e7a2c",
+      "balance": "0.00"
+    },
+    {
+      "account_id": "2cbb4bdf-67fc-47c4-b3f0-c96e29f5e53f",
+      "owner_name": "R1-6cdcc0ed8b",
+      "balance": "80.00"
+    },
+    {
+      "account_id": "6f580e2b-0c95-41d2-9569-8fb7967d1377",
+      "owner_name": "payee-fc429c27-4437-4c15-a317-1caa3b943d6d",
+      "balance": "75.00"
+    },
+    {
+      "account_id": "ab1e5bcf-bcca-4ca6-b08c-521f810aa015",
+      "owner_name": "poor-5f85d759-e303-4afa-96d7-2441bafdee15",
+      "balance": "10.00"
+    },
+    {
+      "account_id": "5aaab773-677f-4993-a3a0-6f680c85b8af",
+      "owner_name": "receiver-a59d5caf-d704-4314-a204-6e5117a5e07b",
+      "balance": "58.00"
+    },
+    {
+      "account_id": "588d26bc-2849-499c-80f5-a37c52cf8c26",
+      "owner_name": "retry-9d44885c-92cc-4034-bdb6-112748394959",
+      "balance": "975.00"
+    },
+    {
+      "account_id": "5d34a1b5-1924-4a57-b412-537396434b86",
+      "owner_name": "sender-eca15202-9deb-4eae-86ac-2e8960c778f2",
+      "balance": "992.00"
+    }
+  ],
+  "transfer": {
+    "transfer_id": "df7db96b-fe16-43c1-a02a-c5b32b317a04",
+    "run_id": "CWFB-MADI-RUN02",
+    "idempotency_key": "pay-CWFB-MADI-RUN02-39daef7753",
+    "from_account": "a0776992-4fb9-4d54-88bf-119bf56accbb",
+    "to_account": "c81d2c5e-edbc-4911-a581-0c285d070b10",
+    "amount": "25.00",
+    "status": "RECEIPT_READY",
+    "receipt": {
+      "file_id": "6d14744c-7e23-4384-bfac-1283fb021182",
+      "run_id": "CWFB-MADI-RUN02",
+      "owner_name": "wallet-service",
+      "original_name": "receipt-df7db96b-fe16-43c1-a02a-c5b32b317a04.json",
+      "file_kind": "RECEIPT",
+      "transfer_id": "df7db96b-fe16-43c1-a02a-c5b32b317a04",
+      "sha256": "9dee65c674d6e98344db2cd1769487aaa856f11628b2b8414e61db9b66d81b25",
+      "size_bytes": 494,
+      "status": "RESTORED"
+    }
+  },
+  "file": {
+    "file": {
+      "file_id": "6d14744c-7e23-4384-bfac-1283fb021182",
+      "run_id": "CWFB-MADI-RUN02",
+      "owner_name": "wallet-service",
+      "original_name": "receipt-df7db96b-fe16-43c1-a02a-c5b32b317a04.json",
+      "file_kind": "RECEIPT",
+      "transfer_id": "df7db96b-fe16-43c1-a02a-c5b32b317a04",
+      "sha256": "9dee65c674d6e98344db2cd1769487aaa856f11628b2b8414e61db9b66d81b25",
+      "size_bytes": 494,
+      "status": "RESTORED"
+    },
+    "backup_job": {
+      "status": "VERIFIED",
+      "worker_id": "worker-1",
+      "attempts": 1,
+      "last_error": null
+    }
+  },
+  "ledger": [
+    {
+      "entry_id": "aad4b290-4a05-41d9-92fb-3eccf4a4efcd",
+      "account_id": "c81d2c5e-edbc-4911-a581-0c285d070b10",
+      "direction": "CREDIT",
+      "amount": "25.00"
+    },
+    {
+      "entry_id": "d2183d85-c3a1-4062-a1c8-5d27cfdd1733",
+      "account_id": "a0776992-4fb9-4d54-88bf-119bf56accbb",
+      "direction": "DEBIT",
+      "amount": "25.00"
+    }
+  ],
+  "backup_hash": "9DEE65C674D6E98344DB2CD1769487AAA856F11628B2B8414E61DB9B66D81B25"
+}

@@ -1,0 +1,10 @@
+fd2f4fc 2026-12-14T17:05:42+05:00 Madik981 Measure Raft failover and reconcile timeout keys with the ledger
+56c430c 2026-12-14T17:03:08+05:00 Madik981 Preserve exact receipt bytes and document worker lease takeover
+eea2c9c 2026-12-14T16:59:37+05:00 Madik981 Record three-node expansion, transfer races and checksum recovery
+2ec3ca9 2026-12-14T16:57:53+05:00 Madik981 Add repeatable wallet, receipt and failure checks with a local deployment guide
+86f40ec 2026-12-14T16:56:53+05:00 Madik981 Scope backup claims to the run and fence stale worker attempts
+340fc56 2026-12-14T16:56:30+05:00 Madik981 Return a stable receipt on payment replay and reject conflicting keys
+8e43aeb 2026-12-07T13:03:43+05:00 Madik981 Fixed presentation
+c11305a 2026-12-07T12:57:07+05:00 Madik981 Complete Endterm pre-defense submission
+2a7f513 2026-12-07T11:55:47+05:00 Madik981 Document and restrict the local endterm setup
+198862b 2026-12-07T11:33:34+05:00 Madik981 Import Campus Wallet lab reference source

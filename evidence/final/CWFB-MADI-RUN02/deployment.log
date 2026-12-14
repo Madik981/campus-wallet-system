@@ -1,0 +1,75 @@
+backup-worker-1-1  | 2026-12-14T12:04:29.967731540Z   File "<frozen runpy>", line 88, in _run_code
+backup-worker-2-1  | 2026-12-14T12:04:29.846423666Z   File "<frozen runpy>", line 88, in _run_code
+backup-worker-2-1  | 2026-12-14T12:04:29.846430859Z   File "/service/app/worker.py", line 134, in <module>
+backup-worker-2-1  | 2026-12-14T12:04:29.846441531Z     run()
+backup-worker-2-1  | 2026-12-14T12:04:29.846447619Z   File "/service/app/worker.py", line 118, in run
+backup-worker-1-1  | 2026-12-14T12:04:29.967739179Z   File "/service/app/worker.py", line 134, in <module>
+backup-worker-1-1  | 2026-12-14T12:04:29.967874725Z     run()
+api-1              | 2026-12-14T12:04:38.505022518Z INFO:     127.0.0.1:45898 - "POST /accounts HTTP/1.1" 201 Created
+backup-worker-1-1  | 2026-12-14T12:04:29.967890885Z   File "/service/app/worker.py", line 118, in run
+backup-worker-1-1  | 2026-12-14T12:04:29.967896497Z     init_db()
+backup-worker-1-1  | 2026-12-14T12:04:29.967901034Z   File "/service/app/db.py", line 11, in init_db
+backup-worker-1-1  | 2026-12-14T12:04:29.968089061Z     with connect() as conn:
+backup-worker-1-1  | 2026-12-14T12:04:29.968104329Z          ^^^^^^^^^
+backup-worker-1-1  | 2026-12-14T12:04:29.968111337Z   File "/service/app/db.py", line 7, in connect
+backup-worker-2-1  | 2026-12-14T12:04:29.846589761Z     init_db()
+api-1              | 2026-12-14T12:04:38.574570458Z INFO:     127.0.0.1:45898 - "POST /accounts HTTP/1.1" 201 Created
+api-1              | 2026-12-14T12:04:38.677964687Z INFO:     127.0.0.1:45898 - "GET /accounts HTTP/1.1" 200 OK
+backup-worker-1-1  | 2026-12-14T12:04:29.968124419Z     return psycopg.connect(settings.database_url, row_factory=dict_row)
+api-1              | 2026-12-14T12:04:38.952336091Z INFO:     127.0.0.1:45898 - "POST /transfers HTTP/1.1" 201 Created
+api-1              | 2026-12-14T12:04:39.044679343Z INFO:     127.0.0.1:45898 - "GET /accounts HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:39.127569671Z INFO:     127.0.0.1:45898 - "POST /transfers HTTP/1.1" 200 OK
+backup-worker-1-1  | 2026-12-14T12:04:29.968287311Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backup-worker-1-1  | 2026-12-14T12:04:29.968300601Z   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 125, in connect
+backup-worker-1-1  | 2026-12-14T12:04:29.968315897Z     raise type(last_ex)("\n".join(lines)).with_traceback(None)
+backup-worker-1-1  | 2026-12-14T12:04:29.968506184Z psycopg.OperationalError: connection failed: connection to server at "172.23.0.5", port 5433 failed: Connection refused
+api-1              | 2026-12-14T12:04:39.217431379Z INFO:     127.0.0.1:45898 - "GET /accounts HTTP/1.1" 200 OK
+backup-worker-2-1  | 2026-12-14T12:04:29.846605222Z   File "/service/app/db.py", line 11, in init_db
+api-1              | 2026-12-14T12:04:39.304146159Z INFO:     127.0.0.1:45898 - "GET /ledger/91d2888f-19ee-4482-8bc9-0a4d9c33f6e5 HTTP/1.1" 200 OK
+backup-worker-2-1  | 2026-12-14T12:04:29.846691308Z     with connect() as conn:
+backup-worker-2-1  | 2026-12-14T12:04:29.846706798Z          ^^^^^^^^^
+api-1              | 2026-12-14T12:04:40.172523196Z INFO:     127.0.0.1:45904 - "GET /transfers/91d2888f-19ee-4482-8bc9-0a4d9c33f6e5 HTTP/1.1" 200 OK
+backup-worker-2-1  | 2026-12-14T12:04:29.846713002Z   File "/service/app/db.py", line 7, in connect
+backup-worker-1-1  | 2026-12-14T12:04:29.968517419Z 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | 2026-12-14T12:04:29.968523681Z Multiple connection attempts failed. All failures were:
+backup-worker-2-1  | 2026-12-14T12:04:29.846782796Z     return psycopg.connect(settings.database_url, row_factory=dict_row)
+backup-worker-2-1  | 2026-12-14T12:04:29.846851839Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backup-worker-2-1  | 2026-12-14T12:04:29.846865168Z   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 125, in connect
+backup-worker-1-1  | 2026-12-14T12:04:29.968543795Z - host: 'yb1', port: '5433', hostaddr: '172.23.0.4': connection failed: connection to server at "172.23.0.4", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-14T12:04:29.968547789Z 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | 2026-12-14T12:04:29.968550988Z - host: 'yb2', port: '5433', hostaddr: '172.23.0.3': connection failed: connection to server at "172.23.0.3", port 5433 failed: Connection refused
+backup-worker-2-1  | 2026-12-14T12:04:29.847058818Z     raise type(last_ex)("\n".join(lines)).with_traceback(None)
+api-1              | 2026-12-14T12:04:40.269821378Z INFO:     127.0.0.1:45904 - "GET /ledger/91d2888f-19ee-4482-8bc9-0a4d9c33f6e5 HTTP/1.1" 200 OK
+backup-worker-1-1  | 2026-12-14T12:04:29.968554293Z 	Is the server running on that host and accepting TCP/IP connections?
+api-1              | 2026-12-14T12:04:40.348322102Z INFO:     127.0.0.1:45904 - "GET /files/38a43f22-1681-42ae-89a8-80f07f8bdeba HTTP/1.1" 200 OK
+backup-worker-2-1  | 2026-12-14T12:04:29.847075879Z psycopg.OperationalError: connection failed: connection to server at "172.23.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-14T12:04:29.968557550Z - host: 'yb3', port: '5433', hostaddr: '172.23.0.5': connection failed: connection to server at "172.23.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | 2026-12-14T12:04:29.968560914Z 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | 2026-12-14T12:04:32.080637560Z 2026-12-14 12:04:32,080 INFO starting worker=worker-1 run=CWFB-MADI-RUN02
+backup-worker-2-1  | 2026-12-14T12:04:29.847084622Z 	Is the server running on that host and accepting TCP/IP connections?
+api-1              | 2026-12-14T12:04:41.432709725Z INFO:     127.0.0.1:45904 - "GET /files/38a43f22-1681-42ae-89a8-80f07f8bdeba HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:41.502244899Z INFO:     127.0.0.1:45904 - "GET /files/38a43f22-1681-42ae-89a8-80f07f8bdeba/download/original HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:41.576770223Z INFO:     127.0.0.1:45904 - "GET /files/38a43f22-1681-42ae-89a8-80f07f8bdeba/download/backup HTTP/1.1" 200 OK
+backup-worker-2-1  | 2026-12-14T12:04:29.847093841Z Multiple connection attempts failed. All failures were:
+backup-worker-2-1  | 2026-12-14T12:04:29.847112472Z - host: 'yb1', port: '5433', hostaddr: '172.23.0.4': connection failed: connection to server at "172.23.0.4", port 5433 failed: Connection refused
+backup-worker-2-1  | 2026-12-14T12:04:29.847115225Z 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | 2026-12-14T12:04:40.277685532Z 2026-12-14 12:04:40,277 INFO receipt generated transfer=91d2888f-19ee-4482-8bc9-0a4d9c33f6e5 sha256=fa2a62f06c803ed6109104e33c0dc640383f8fb860da34157869e1b1db16d213
+backup-worker-1-1  | 2026-12-14T12:04:43.009968403Z 2026-12-14 12:04:43,009 INFO backup verified file=1c81d4d2-7e78-4dbb-b124-75f3960282f9 attempts=1
+api-1              | 2026-12-14T12:04:41.678946197Z INFO:     127.0.0.1:45904 - "POST /files/38a43f22-1681-42ae-89a8-80f07f8bdeba/restore HTTP/1.1" 200 OK
+backup-worker-2-1  | 2026-12-14T12:04:29.847117814Z - host: 'yb2', port: '5433', hostaddr: '172.23.0.3': connection failed: connection to server at "172.23.0.3", port 5433 failed: Connection refused
+backup-worker-2-1  | 2026-12-14T12:04:29.847120344Z 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | 2026-12-14T12:04:29.847125384Z - host: 'yb3', port: '5433', hostaddr: '172.23.0.5': connection failed: connection to server at "172.23.0.5", port 5433 failed: Connection refused
+backup-worker-2-1  | 2026-12-14T12:04:29.847127953Z 	Is the server running on that host and accepting TCP/IP connections?
+api-1              | 2026-12-14T12:04:41.750422111Z INFO:     127.0.0.1:45904 - "GET /files/38a43f22-1681-42ae-89a8-80f07f8bdeba/download/restored HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:41.828738918Z INFO:     127.0.0.1:45904 - "GET /transfers/91d2888f-19ee-4482-8bc9-0a4d9c33f6e5 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:41.900638271Z INFO:     127.0.0.1:45904 - "GET /files/38a43f22-1681-42ae-89a8-80f07f8bdeba/download/original HTTP/1.1" 200 OK
+backup-worker-2-1  | 2026-12-14T12:04:32.080637579Z 2026-12-14 12:04:32,080 INFO starting worker=worker-2 run=CWFB-MADI-RUN02
+backup-worker-2-1  | 2026-12-14T12:04:40.247640808Z 2026-12-14 12:04:40,247 INFO receipt generated transfer=91d2888f-19ee-4482-8bc9-0a4d9c33f6e5 sha256=fa2a62f06c803ed6109104e33c0dc640383f8fb860da34157869e1b1db16d213
+backup-worker-2-1  | 2026-12-14T12:04:40.702213528Z 2026-12-14 12:04:40,701 INFO backup verified file=38a43f22-1681-42ae-89a8-80f07f8bdeba attempts=1
+api-1              | 2026-12-14T12:04:42.764813882Z INFO:     127.0.0.1:45910 - "POST /files?owner_name=Madi HTTP/1.1" 201 Created
+api-1              | 2026-12-14T12:04:42.845514386Z INFO:     127.0.0.1:45910 - "GET /files/1c81d4d2-7e78-4dbb-b124-75f3960282f9 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:43.923590531Z INFO:     127.0.0.1:45910 - "GET /files/1c81d4d2-7e78-4dbb-b124-75f3960282f9 HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:43.993905398Z INFO:     127.0.0.1:45910 - "GET /files/1c81d4d2-7e78-4dbb-b124-75f3960282f9/download/original HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:44.071858065Z INFO:     127.0.0.1:45910 - "GET /files/1c81d4d2-7e78-4dbb-b124-75f3960282f9/download/backup HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:44.185756181Z INFO:     127.0.0.1:45910 - "POST /files/1c81d4d2-7e78-4dbb-b124-75f3960282f9/restore HTTP/1.1" 200 OK
+api-1              | 2026-12-14T12:04:44.254706779Z INFO:     127.0.0.1:45910 - "GET /files/1c81d4d2-7e78-4dbb-b124-75f3960282f9/download/restored HTTP/1.1" 200 OK

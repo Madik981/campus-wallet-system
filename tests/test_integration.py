@@ -46,6 +46,19 @@ def test_health():
     assert response.status_code == 200
     assert response.json()["run_id"] == RUN_ID
  
+def test_initial_balance_precision():
+    name = f"precision-{uuid.uuid4()}"
+    invalid = client.post("/accounts", headers=HEADERS,
+                          json={"owner_name": name, "initial_balance": "1.005"})
+    assert invalid.status_code == 422, invalid.text
+    valid = client.post("/accounts", headers=HEADERS,
+                        json={"owner_name": name, "initial_balance": "1.01"})
+    assert valid.status_code == 201, valid.text
+    rows = [r for r in client.get("/accounts").json() if r["owner_name"] == name]
+    assert len(rows) == 1 and rows[0]["account_id"] == valid.json()["account_id"]
+    assert valid.json()["balance"] == rows[0]["balance"] == "1.01"
+
+
 def test_wallet_transfer_and_idempotency():
     sender, receiver = account("retry", 1000), account("payee", 50)
     key = f"test-{uuid.uuid4()}"

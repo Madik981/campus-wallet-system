@@ -24,7 +24,7 @@ MAX_FILE_BYTES = 5 * 1024 * 1024
  
 class AccountIn(BaseModel):
     owner_name: str = Field(min_length=1, max_length=60)
-    initial_balance: Decimal = Field(ge=0, le=999999)
+    initial_balance: Decimal = Field(ge=0, le=999999, decimal_places=2)
  
 class TransferIn(BaseModel):
     from_account: uuid.UUID
@@ -87,14 +87,16 @@ def create_account(body: AccountIn, x_admin_token: str | None = Header(default=N
     try:
         with connect() as conn, conn.cursor() as cur:
             cur.execute(
-                "INSERT INTO accounts(account_id,run_id,owner_name,balance) VALUES (%s,%s,%s,%s)",
+                "INSERT INTO accounts(account_id,run_id,owner_name,balance) VALUES (%s,%s,%s,%s) "
+                "RETURNING balance",
                 (account_id, settings.run_id, body.owner_name, body.initial_balance),
             )
+            balance = cur.fetchone()["balance"]
             conn.commit()
     except psycopg.errors.UniqueViolation:
         raise HTTPException(409, "This owner_name already exists in this run")
     return {"account_id": str(account_id), "owner_name": body.owner_name,
-            "balance": money(body.initial_balance), "run_id": settings.run_id}
+            "balance": money(balance), "run_id": settings.run_id}
  
 @app.get("/accounts")
 def list_accounts():

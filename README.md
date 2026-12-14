@@ -200,3 +200,11 @@ Persistent Docker volumes are not backups. The three database containers on one 
 - You must understand and be able to modify every part of the submitted code.
  
 The source is syntax-checked reference code. Each student must run their own integration, recovery, failure, and deployment tests and submit actual results.
+
+## Final release on Windows
+
+See [the PowerShell walkthrough](FINAL_GUIDE_RU.md). Use the same Compose project name across checkouts to keep the four persistent volumes. Set COMPOSE_PROFILES=cluster and COMPOSE_PROJECT_NAME in the private .env. In the prepared release checkout, run `docker compose --profile cluster up -d`. Never use down with the volume removal flag on this lab.
+
+POST /transfers returns 201 on creation, 200 with the existing payment and receipt IDs on an identical retry, and 409 for a changed payment using an existing key. A job completion must match the current worker and attempt. Claims are restricted to RUN_ID.
+
+Run `docker compose exec -T api python -m scripts.final_lab audit` for a read-only check. The wallet, race, retry-race and probe modes create test payments. The receipt mode verifies the original, backup and restore. The file mode simulates loss only on its own new upload. See WORKLOG.md for attribution and evidence/final/CWFB-MADI-RUN02 on main for the measured run.
